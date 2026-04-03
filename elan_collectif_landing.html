@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>L'Élan Collectif — Votre bien-être, à votre rythme.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary: #4a6d4a; /* Sage Green */
+            --primary-light: #f0f4f0;
+            --secondary: #e6b89c; /* Soft Peach */
+            --accent: #d4a373; /* Earthy Tan */
+            --text-dark: #2c332c;
+            --text-muted: #5a635a;
+            --bg-page: #fdfcf8; /* Warm Cream */
+            --glass: rgba(255, 255, 255, 0.7);
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --radius-lg: 32px;
+            --radius-md: 16px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* ── NAVIGATION ── */
+        nav {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1200px;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            padding: 16px 40px;
+            border-radius: 100px;
+            display: flex; align-items: center; justify-content: space-between;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: var(--shadow-soft);
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .logo span { font-style: italic; color: var(--secondary); }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-dark);
+            font-weight: 600; font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-cta {
+            background: var(--primary); color: white;
+            padding: 10px 24px; border-radius: 50px;
+            text-decoration: none; font-weight: 600;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .btn-cta:hover { transform: translateY(-2px); background: #3d5a3d; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            padding: 160px 40px 80px;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 60px;
+            max-width: 1300px; margin: 0 auto;
+        }
+        .hero-content { flex: 1; max-width: 600px; }
+        .hero-tag {
+            display: inline-block; padding: 6px 16px;
+            background: var(--primary-light); color: var(--primary);
+            border-radius: 50px; font-weight: 700; font-size: 0.8rem;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px;
+        }
+        .hero-title {
+            font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.1;
+            margin-bottom: 24px; color: var(--text-dark);
+        }
+        .hero-title em { color: var(--primary); font-style: italic; }
+        .hero-desc {
+            font-size: 1.15rem; color: var(--text-muted);
+            margin-bottom: 40px; max-width: 500px;
+        }
+        .hero-btns { display: flex; gap: 20px; }
+        .hero-img-container {
+            flex: 1; position: relative;
+            height: 600px; border-radius: var(--radius-lg);
+            overflow: hidden; box-shadow: var(--shadow-soft);
+        }
+        .hero-img-container img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .hero-badge {
+            position: absolute; bottom: 40px; left: -20px;
+            background: white; padding: 24px;
+            border-radius: var(--radius-md); box-shadow: var(--shadow-soft);
+            display: flex; align-items: center; gap: 16px;
+            animation: floating 4s ease-in-out infinite;
+        }
+        @keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        /* ── VALUES ── */
+        .values { padding: 100px 40px; background: white; text-align: center; }
+        .section-header { max-width: 700px; margin: 0 auto 60px; }
+        .section-header h2 { font-size: 2.8rem; margin-bottom: 16px; }
+        .section-header p { color: var(--text-muted); font-size: 1.1rem; }
+        .values-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px; max-width: 1200px; margin: 0 auto;
+        }
+        .value-card {
+            background: var(--bg-page); padding: 48px 32px;
+            border-radius: var(--radius-md); transition: transform 0.3s;
+        }
+        .value-card:hover { transform: translateY(-10px); }
+        .value-icon {
+            width: 64px; height: 64px; background: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 24px; font-size: 1.8rem; box-shadow: var(--shadow-soft);
+        }
+
+        /* ── PRICING ── */
+        .pricing { padding: 120px 40px; background: var(--primary-light); }
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px; max-width: 1100px; margin: 0 auto;
+        }
+        .price-card {
+            background: white; padding: 48px; border-radius: var(--radius-lg);
+            position: relative; display: flex; flex-direction: column;
+            border: 2px solid transparent; transition: border-color 0.3s;
+        }
+        .price-card.featured {
+            border-color: var(--primary); transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        .price-name { font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+        .price-amount { font-size: 3rem; font-family: 'Playfair Display', serif; margin-bottom: 24px; color: var(--text-dark); }
+        .price-amount span { font-size: 1rem; color: var(--text-muted); font-family: 'Outfit', sans-serif; }
+        .price-features { list-style: none; margin-bottom: 40px; flex-grow: 1; }
+        .price-features li { margin-bottom: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 10px; }
+        .price-features li::before { content: '✓'; color: var(--primary); font-weight: 700; }
+
+        /* ── FOOTER ── */
+        footer { padding: 80px 40px 40px; background: #2c332c; color: #dce4dc; }
+        .footer-content {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 60px; max-width: 1200px; margin: 0 auto 60px;
+        }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: white; display: block; margin-bottom: 20px; }
+        .footer-links h4 { color: white; margin-bottom: 24px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #8a968a; text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: white; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .hero { flex-direction: column; padding-top: 120px; text-align: center; }
+            .hero-img-container { width: 100%; height: 400px; }
+            .hero-badge { left: 50%; transform: translateX(-50%); bottom: -20px; }
+            .hero-btns { justify-content: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">L'Élan <span>Collectif</span></a>
+        <ul class="nav-links">
+            <li><a href="#concept">Le Concept</a></li>
+            <li><a href="#communaute">Famille</a></li>
+            <li><a href="#tarifs">Tarifs Solidaires</a></li>
+        </ul>
+        <a href="#join" class="btn-cta">Essai Offert</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">Soutien & Bienveillance — Paris 10e</div>
+            <h1 class="hero-title">Le sport qui <em>soigne</em>, le collectif qui <em>porte</em>.</h1>
+            <p class="hero-desc">
+                Que vous cherchiez la <strong>force</strong> d'un plateau de musculation ou le <strong>souffle</strong> d'un groupe de footing, trouvez votre équilibre dès 25€/mois. Venez comme vous êtes, progressez avec douceur.
+            </p>
+            <div class="hero-btns">
+                <a href="#join" class="btn-cta">Démarrer en douceur</a>
+                <a href="#tarifs" class="btn-cta" style="background: white; color: var(--primary); border: 2px solid var(--primary-light);">Nos tarifs solidaires</a>
+            </div>
+        </div>
+        <div class="hero-img-container">
+            <img src="C:\Users\TCHIAPO Primael\.gemini\antigravity\brain\fb362359-7456-4ade-bb7c-00182e21bb35\serene_gym_hero_1775246710435.png" alt="Salle de sport lumineuse et apaisante">
+            <div class="hero-badge">
+                <div class="value-icon" style="margin: 0; background: var(--primary-light);">🌿</div>
+                <div>
+                    <p style="font-weight: 700; color: var(--primary);">25€ / mois</p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Offre spéciale étudiants</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values" id="concept">
+        <div class="section-header">
+            <h2>Un souffle de bienveillance</h2>
+            <p>Parce que le sport ne devrait jamais être une source de stress, nous avons créé un refuge où l'oreille est aussi importante que le muscle.</p>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">🤝</div>
+                <h3>Économie Solidaire</h3>
+                <p>Nos tarifs sont pensés pour les étudiants. Pas de frais cachés, pas d'engagement abusif. Juste l'accès à votre bien-être.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🤍</div>
+                <h3>Zéro Jugement</h3>
+                <p>Oubliez la solitude. Ici, on s'entraide du <strong>mercredi au samedi</strong>. Chaque petit pas est une victoire célébrée par toute la communauté.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🪴</div>
+                <h3>Santé Mentale</h3>
+                <p>Le sport pour évacuer le stress des examens et retrouver du charisme. Un esprit sain dans un corps que l'on commence à aimer.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: NOS ÉLANS -->
+    <section class="values" id="disciplines" style="background: var(--bg-page); padding-top: 0;">
+        <div class="section-header">
+            <h2>Nos Univers de Pratique</h2>
+            <p>Des activités variées pour répondre à vos envies de mouvement ou de renforcement.</p>
+        </div>
+        <div class="values-grid">
+            <div class="value-card" style="background: white;">
+                <div class="value-icon" style="background: var(--primary-light);">🏃‍♀️</div>
+                <h3>Le Footing Complice</h3>
+                <p>Ne courez plus jamais seul. Des boucles douces dans le 10e pour Sarah et tous ceux qui aiment le grand air.</p>
+            </div>
+            <div class="value-card" style="background: white;">
+                <div class="value-icon" style="background: var(--primary-light);">🏋️‍♂️</div>
+                <h3>Force & Charisme</h3>
+                <p>La musculation sans l'intimidation. Thomas y trouve le matériel pro et la motivation qui manquent à la maison.</p>
+            </div>
+            <div class="value-card" style="background: white;">
+                <div class="value-icon" style="background: var(--primary-light);">⚽</div>
+                <h3>Futsal Solidaire</h3>
+                <p>Le plaisir du jeu collectif pour se sentir mieux dans sa peau. Pour le plaisir, pas pour la compétition.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="tarifs">
+        <div class="section-header">
+            <h2 style="text-align: center;">Des tarifs à votre image</h2>
+            <p style="text-align: center;">Nous croyons que la santé est un droit, pas un privilège. Choisissez le plan qui respecte votre équilibre financier.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <div class="price-name">COUP DE POUCE</div>
+                <div class="price-amount">15<span>€/mois</span></div>
+                <ul class="price-features">
+                    <li>Accès matin & après-midi</li>
+                    <li>Soutien communautaire</li>
+                    <li>Programme de base inclus</li>
+                    <li>Accès aux groupes WhatsApp</li>
+                </ul>
+                <a href="#" class="btn-cta" style="background: var(--text-muted);">Choisir ce plan</a>
+            </div>
+            <div class="price-card featured">
+                <div class="price-name">ÉQUILIBRE ÉTUDIANT</div>
+                <div class="price-amount">25<span>€/mois</span></div>
+                <ul class="price-features">
+                    <li>Accès illimité 7j/7</li>
+                    <li>Soutien "TeckMethode" inclus</li>
+                    <li>Sessions Foot & Run de groupe</li>
+                    <li>Le matériel pro à votre disposition</li>
+                </ul>
+                <a href="#" class="btn-cta">C'est mon budget</a>
+            </div>
+            <div class="price-card">
+                <div class="price-name">TRIO SOLIDAIRE</div>
+                <div class="price-amount">20<span>€/pers</span></div>
+                <ul class="price-features">
+                    <li>Venez à 3 ou plus</li>
+                    <li>Tout le plan Équilibre</li>
+                    <li>Séances spéciales "Crew"</li>
+                    <li>Un mois offert par an</li>
+                </ul>
+                <a href="#" class="btn-cta" style="background: var(--text-muted);">L'offre collective</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ BIENVEILLANTE -->
+    <section class="values" id="faq" style="background: white;">
+        <div class="section-header">
+            <h2>Un petit doute ? On vous rassure.</h2>
+            <p>Votre bien-être commence par la sérénité. Voici quelques réponses aux questions de Sarah, Thomas et des autres.</p>
+        </div>
+        <div class="values-grid" style="text-align: left; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); max-width: 1000px; margin: 0 auto; gap: 30px;">
+            <div style="background: var(--bg-page); padding: 25px; border-radius: var(--radius-md);">
+                <h4 style="margin-bottom: 8px; color: var(--primary);">"Je n'ai pas d'équipement..."</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Pas d'inquiétude, Sarah. Nous prêtons tapis et accessoires pour que vous puissiez démarrer sans frais supplémentaires.</p>
+            </div>
+            <div style="background: var(--bg-page); padding: 25px; border-radius: var(--radius-md);">
+                <h4 style="margin-bottom: 8px; color: var(--primary);">"J'ai peur d'avoir mal..."</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">L'Élan est une méthode douce. Nous adaptons chaque mouvement pour que le plaisir passe avant la douleur physique.</p>
+            </div>
+            <div style="background: var(--bg-page); padding: 25px; border-radius: var(--radius-md);">
+                <h4 style="margin-bottom: 8px; color: var(--primary);">"À la maison, je n'ai pas de motivation."</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">C'est normal, Thomas. L'ambiance de la salle et la présence des autres membres font toute la différence pour garder le cap.</p>
+            </div>
+            <div style="background: var(--bg-page); padding: 25px; border-radius: var(--radius-md);">
+                <h4 style="margin-bottom: 8px; color: var(--primary);">"Mes horaires changent tout le temps."</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Libre du mercredi au samedi ? Nos sessions collectives sont pensées pour s'adapter à vos rythmes étudiants changeants.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TÉMOIGNAGES PERSONNAS -->
+    <section class="values" style="background: var(--primary-light);">
+        <div class="values-grid">
+            <div class="value-card" style="background: white;">
+                <p style="font-style: italic; margin-bottom: 20px;">"Grâce au groupe de footing, j'ai perdu mes kilos superflus sans jamais me sentir seule. Je me sens enfin mieux dans ma peau !"</p>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    <span style="font-size: 1.5rem;">👩‍🎓</span>
+                    <div style="text-align: left;">
+                        <p><strong>Sarah, 26 ans</strong></p>
+                        <p style="font-size: 0.8rem; color: var(--primary);">Étudiante en Master</p>
+                    </div>
+                </div>
+            </div>
+            <div class="value-card" style="background: white;">
+                <p style="font-style: italic; margin-bottom: 20px;">"J'en avais assez de faire de la muscu seul dans ma chambre. Pour 25€, j'ai accès à tout le matos et ça a boosté mon charisme."</p>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    <span style="font-size: 1.5rem;">👨‍🎓</span>
+                    <div style="text-align: left;">
+                        <p><strong>Thomas, 28 ans</strong></p>
+                        <p style="font-size: 0.8rem; color: var(--primary);">Adepte de la TeckMethode</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <a href="#" class="footer-logo">L'Élan <span>Collectif</span></a>
+                <p>Un projet né de l'envie de rendre le sport accessible et humain dans le 10ème arrondissement de Paris.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Espace Membre</h4>
+                <ul>
+                    <li><a href="#">Tarifs</a></li>
+                    <li><a href="#">Horaires Doux</a></li>
+                    <li><a href="#">Charte de Bienveillance</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Nous contacter</h4>
+                <ul>
+                    <li><a href="#">Discord Communautaire</a></li>
+                    <li><a href="#">Instagram (Douceur)</a></li>
+                    <li><a href="#">L'Abri, Paris 10e</a></li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; border-top: 1px solid #4a6d4a; padding-top: 20px; font-size: 0.8rem;">
+            © 2026 L'Élan Collectif — Cultivons notre mouvement ensemble.
+        </div>
+    </footer>
+
+</body>
+</html>
